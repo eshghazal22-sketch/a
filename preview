@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیش‌نمایش کنتور وبلاگ</title>
+<style>
+  body{
+    font-family:"Vazirmatn","Tahoma","Segoe UI",sans-serif;
+    background:#0b1220;color:#e2e8f0;margin:0;padding:30px;line-height:1.7;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  h1{font-size:22px;margin-bottom:6px;}
+  h2{font-size:16px;margin:30px 0 10px;color:#60a5fa;}
+  p.note{color:#94a3b8;font-size:13px;margin-bottom:20px;}
+  .preview{position:relative;height:280px;background:#1e293b;border-radius:12px;border:1px solid #334155;margin-bottom:14px;overflow:hidden;}
+  .preview .label{position:absolute;top:10px;right:14px;font-size:11px;color:#94a3b8;}
+  .fake-content{padding:20px;color:#64748b;font-size:12px;}
+  .fake-content .line{height:8px;background:#334155;border-radius:4px;margin-bottom:8px;}
+  .fake-content .line.short{width:60%;}
+  .fake-content .line.shorter{width:40%;}
+
+  /* استایل ابزارک (همان استایل widget.js با فیکس موقعیت نسبی برای پیش‌نمایش) */
+  .bcw{width:200px;border-radius:12px;padding:10px;font-family:inherit;
+       box-shadow:0 4px 18px rgba(0,0,0,.22);position:absolute;}
+  .bcw.pos-bl{bottom:14px;left:14px;}
+  .bcw.pos-br{bottom:14px;right:14px;}
+  .bcw.pos-tl{top:14px;left:14px;}
+  .bcw.pos-tr{top:14px;right:14px;}
+  .bcw.dark{background:linear-gradient(135deg,#1f2937,#111827);color:#f9fafb;border:1px solid #374151;}
+  .bcw.light{background:linear-gradient(135deg,#ffffff,#f3f4f6);color:#111827;border:1px solid #e5e7eb;}
+  .bcw.glass{background:rgba(20,20,30,.55);backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.18);}
+  .bcw .head{font-size:12px;font-weight:700;text-align:center;padding-bottom:8px;margin-bottom:8px;border-bottom:1px dashed rgba(128,128,128,.35);}
+  .bcw .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .bcw .cell{text-align:center;padding:6px 2px;border-radius:8px;background:rgba(255,255,255,.06);}
+  .bcw.light .cell{background:rgba(0,0,0,.04);}
+  .bcw .num{font-size:18px;font-weight:800;line-height:1.2;}
+  .bcw .lbl{font-size:10px;opacity:.7;margin-top:2px;}
+  .bcw .link{display:block;text-align:center;margin-top:8px;font-size:11px;text-decoration:none;opacity:.85;}
+  .bcw.dark .link,.bcw.glass .link{color:#93c5fd;}
+  .bcw.light .link{color:#2563eb;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>پیش‌نمایش ابزارک کنتور وبلاگ</h1>
+  <p class="note">این صفحه فقط برای نمایش ظاهر ابزارک است. در وبلاگ واقعی، اعداد از بک‌اند خوانده می‌شوند. سه پوسته و چهار موقعیت قابل‌نمایش هستند.</p>
+
+  <h2>پوسته تیره (پیش‌فرض) — گوشه پایین-چپ</h2>
+  <div class="preview">
+    <span class="label">theme: dark • position: bottom-left</span>
+    <div class="fake-content">
+      <div class="line"></div><div class="line short"></div><div class="line"></div><div class="line shorter"></div><div class="line"></div>
+    </div>
+    <div class="bcw dark pos-bl">
+      <div class="head">آمار وبلاگ</div>
+      <div class="grid">
+        <div class="cell"><div class="num">۱٬۲۴۸</div><div class="lbl">نمایش صفحه</div></div>
+        <div class="cell"><div class="num">۴۲</div><div class="lbl">بازدید امروز</div></div>
+        <div class="cell"><div class="num">۳۸</div><div class="lbl">بازدید دیروز</div></div>
+        <div class="cell"><div class="num">۲۱۵</div><div class="lbl">هفته جاری</div></div>
+      </div>
+      <a class="link" href="#">آمار کامل ←</a>
+    </div>
+  </div>
+
+  <h2>پوسته روشن — گوشه پایین-راست</h2>
+  <div class="preview">
+    <span class="label">theme: light • position: bottom-right</span>
+    <div class="fake-content">
+      <div class="line"></div><div class="line short"></div><div class="line"></div><div class="line shorter"></div><div class="line"></div>
+    </div>
+    <div class="bcw light pos-br">
+      <div class="head">آمار وبلاگ</div>
+      <div class="grid">
+        <div class="cell"><div class="num">۱٬۲۴۸</div><div class="lbl">نمایش صفحه</div></div>
+        <div class="cell"><div class="num">۴۲</div><div class="lbl">بازدید امروز</div></div>
+        <div class="cell"><div class="num">۳۸</div><div class="lbl">بازدید دیروز</div></div>
+        <div class="cell"><div class="num">۲۱۵</div><div class="lbl">هفته جاری</div></div>
+      </div>
+      <a class="link" href="#">آمار کامل ←</a>
+    </div>
+  </div>
+
+  <h2>پوسته شیشه‌ای — گوشه بالا-راست</h2>
+  <div class="preview">
+    <span class="label">theme: glass • position: top-right</span>
+    <div class="fake-content">
+      <div class="line"></div><div class="line short"></div><div class="line"></div><div class="line shorter"></div><div class="line"></div>
+    </div>
+    <div class="bcw glass pos-tr">
+      <div class="head">آمار وبلاگ</div>
+      <div class="grid">
+        <div class="cell"><div class="num">۱٬۲۴۸</div><div class="lbl">نمایش صفحه</div></div>
+        <div class="cell"><div class="num">۴۲</div><div class="lbl">بازدید امروز</div></div>
+        <div class="cell"><div class="num">۳۸</div><div class="lbl">بازدید دیروز</div></div>
+        <div class="cell"><div class="num">۲۱۵</div><div class="lbl">هفته جاری</div></div>
+      </div>
+      <a class="link" href="#">آمار کامل ←</a>
+    </div>
+  </div>
+
+  <h2>کد جاسازی در وبلاگ</h2>
+  <pre style="background:#0f1720;padding:14px;border-radius:8px;overflow-x:auto;font-size:12px;direction:ltr;text-align:left;border:1px solid #334155;"><code>&lt;script src="https://your-host/blog-counter/widget.js"
+        data-api="https://your-host/blog-counter/api.php"
+        data-admin="https://your-host/blog-counter/admin.html"
+        data-position="bottom-left"
+        data-theme="dark"
+        defer&gt;&lt;/script&gt;</code></pre>
+
+  <p class="note" style="margin-top:20px;">برای راهنمای کامل نصب، فایل README.md را ببینید.</p>
+</div>
+</body>
+</html>
