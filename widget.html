@@ -1,0 +1,434 @@
+
+AI Detection
+0%
+0% Human Score
+— Readability
+
+AI Prediction Map
+
+Sign up to access our complete features:
+
+    Access to our Advanced Scan (99.98% accuracy rate).
+    Sentence level precision.
+    Shareable reports.
+    Plagiarism Checker.
+    Writing Feedback, and much more.
+
+Upgrade Now
+Free Plan —
+Upgrade
+AI Detection
+0%
+0% Human Score
+— Readability
+
+AI Prediction Map
+
+Sign up to access our complete features:
+
+    Access to our Advanced Scan (99.98% accuracy rate).
+    Sentence level precision.
+    Shareable reports.
+    Plagiarism Checker.
+    Writing Feedback, and much more.
+
+Upgrade Now
+Free Plan —
+Upgrade
+New Chat
+یک کنتور حرفه ای برای وبلاگ بسازید : که سورسشو روی گیت هاب آپلود کنم و یک صفحه ساخت کد برای هر وبلاگی که لینکشو داخل اون قرار میدن و رمز ورود رو میدن کد آمده شو بده و از داخل قسمت اسکریپت های بلاگفا بازخوانی بشود و بصورت یک پنجره عرض 160 که بازدیدامروز  ، تعداد بازدید کننده امروز ، و بازدید کننده دیروز و جمع بازدید کننده نمایش داده بشود و پس از زدن لینک که داخل وبلاگ زیر پنجره کنتور قرار داره صفحه ای باز بشود که پس از زدن رمز وارد قسمت جزئیات کنتور شامل آی پی و کشور و ساعت و تاریخ بازدید رو نمایش بده 
+Thought Process
+
+سلام! یک کنتور حرفه‌ای کامل برای وبلاگ می‌سازم که روی GitHub آپلود کنید و از GitHub Pages اجرا شود. بیایید ابتدا برنامه‌ریزی کنم.
+
+حالا تمام فایل‌ها را به‌صورت موازی می‌نویسم:
+
+فایل‌های اصلی ساخته شدند. در حال نوشتن LICENSE و .gitignore و سپس بررسی بصری صفحات هستم.
+Thought Process
+
+حالا فایل‌ها را اعتبارسنجی می‌کنم و سپس یک بررسی بصری انجام می‌دهم.
+
+اعتبارسنجی JS بدون خطا بود. حالا بررسی بصری صفحات با مرورگر headless:
+
+مرورگر تصویر را به‌صورت قابل‌مشاهده برنمی‌گرداند. بیایید به‌جای آن ساختار صفحه را از طریق accessibility snapshot بررسی کنم تا چیدمان و محتوا را تأیید کنم:
+
+index.html درست است (تیتر، فرم با ۳ فیلد، دکمه تولید کد، و راهنما). حالا details.html و widget.html:
+
+Widget درست است (تیتر «📊 آمار بازدید» و پیام خطای تنظیمات که در حالت placeholder انتظار می‌رود). بیایید alert صفحه details را دوباره بررسی کنم:
+
+یک باگ مهم پیدا کردم! در index.html و details.html متغیر let supabase با global ایجادشده توسط کتابخانه Supabase تداخل دارد (SyntaxError: Identifier 'supabase' has already been declared) که باعث می‌شود کل اسکریپت اجرا نشود. این مشکل را با تغییر نام متغیر محلی برطرف می‌کنم.
+
+حالا تداخل نام را در index.html برطرف می‌کنم (تغییر supabase محلی به sb):
+
+حالا details.html را اصلاح می‌کنم:
+
+حالا widget.html را هم بررسی می‌کنم (در تست کار کرد چون const داخل تابع بود، اما برای یکپارچگی پروژه بررسی می‌کنم):
+
+حالا دوباره اعتبارسنجی و تست مرورگر برای تأیید رفع خطا:
+
+عالی — خطای Syntax رفع شد و اسکریپت‌ها اجرا می‌شوند. حالا یک تست عملی روی فرم index.html می‌گیرم تا اعتبارسنجی کار کند:
+
+refs در هر بارگذاری تغییر می‌کنند — دکمه حالا @e18 است. دوباره با ref درست تست می‌کنم:
+
+همه چیز درست کار می‌کند: اعتبارسنجی فرم، و تشخیص صحیح تنظیمات ناقص Supabase. حالا عرض ۱۶۰px ویجت و ساختار آن را تأیید می‌کنم:
+
+همه‌چیز تأیید شد: ویجت دقیقاً ۱۶۰ پیکسل عرض دارد و ساختار درست رندر می‌شود. یک بررسی نهایی برای اطمینان از عدم وجود متغیر supabase محلی باقی‌مانده:
+Plan
+8 of 8 complete
+
+    ساخت ساختار پروژه در download/blog-counter/
+    نوشتن schema.sql (جداول و تابع آمار برای Supabase)
+    نوشتن config.js (قالب تنظیمات Supabase)
+    نوشتن index.html (صفحه ساخت کد برای هر وبلاگ)
+    نوشتن widget.html (پنجره کنتور ۱۶۰px با آمار امروز/دیروز/کل)
+    نوشتن details.html (صفحه جزئیات محافظت‌شده با رمز: آی‌پی، کشور، تاریخ، ساعت)
+    نوشتن README.md و LICENSE و .gitignore
+    بررسی بصری صفحات و اعتبارسنجی (رفع باگ تداخل نام supabase)
+
+تمام شد! یک کنتور حرفه‌ای کامل برای وبلاگ ساختم که آماده‌ی آپلود روی GitHub است.
+خلاصه چیزی که ساختم
+
+یک پروژه‌ی کامل در پوشه‌ی download/blog-counter/ شامل ۸ فایل:
+فایل
+	
+نقش
+index.html	صفحه‌ی ساخت کد — کاربر آدرس پایه استقرار + آدرس وبلاگ + رمز ورود را وارد می‌کند و کد iframe آماده تحویل داده می‌شود (با پیش‌نمایش زنده و دکمه کپی)
+widget.html	پنجره کنتور به عرض ۱۶۰px که در وبلاگ نمایش داده می‌شود و شامل ۴ آمار است: بازدید امروز، بازدید‌کننده امروز، بازدید‌کننده دیروز، کل بازدید‌کنندگان
+details.html	صفحه‌ی جزئیات محافظت‌شده با رمز — پس از کلیک روی لینک زیر کنتور و وارد کردن رمز، جدولی از بازدیدها با آی‌پی، کشور (با پرچم)، تاریخ و ساعت نمایش داده می‌شود
+schema.sql	ساختار پایگاه‌داده (جداول blogs و visits + تابع آمار + سیاست‌های RLS)
+config.js	قالب تنظیمات اتصال به Supabase
+README.md	راهنمای کامل نصب گام‌به‌گام به فارسی
+LICENSE / .gitignore	مجوز MIT و فایل‌های نادیده‌گرفته
+نحوه‌ی کار
+
+    سایت کاملاً استاتیک است و از GitHub Pages به‌صورت رایگان میزبانی می‌شود.
+    پایگاه‌داده‌ی رایگان Supabase برای ثبت بازدیدها استفاده می‌شود (راهنندازی در README).
+    کد تولیدشده در بخش «اسکریپت‌های اختصاصی» بلاگفا قرار می‌گیرد و کنتور از همان‌جا بازخوانی می‌شود.
+    آی‌پی و کشور هر بازدید از سرویس رایگان ipapi.co تشخیص داده می‌شود.
+    رمز ورود به‌صورت هش SHA-256 ذخیره می‌شود.
+
+تأیید و تست
+
+    ✅ نحو (syntax) JS هر سه صفحه بدون خطا
+    ✅ عرض ویجت دقیقاً ۱۶۰ پیکسل تأیید شد
+    ✅ اعتبارسنجی فرم (پیام خطا برای فیلدهای خالی) کار می‌کند
+    ✅ پیام خطای صحیح وقتی config.js هنوز تنظیم نشده
+
+یک باگ هم در حین تست پیدا و رفع کردم: متغیر supabase با global کتابخانه تداخل داشت (SyntaxError: Identifier 'supabase' has already been declared) که با تغییر نام آن به sb در هر سه صفحه برطرف شد.
+قدم بعدی شما
+
+۱. یک پروژه‌ی رایگان در supabase.com بسازید.
+۲. فایل schema.sql را در SQL Editor اجرا کنید.
+۳. مقادیر config.js را با Project URL و anon key پروژه خود پر کنید.
+۴. همه فایل‌ها را در یک مخزن GitHub آپلود و GitHub Pages را فعال کنید.
+۵. به آدرس سایت بروید، کد هر وبلاگ را بسازید و در بخش «اسکریپت‌های اختصاصی» بلاگفا قرار دهید.
+
+نکته: چون برنامه کاملاً سمت‌کلاینت است، امنیت صفحه‌ی جزئیات از طریق بررسی رمز (هش‌شده) در مرورگر تأمین می‌شود — برای کنتور وبلاگ کافی است، اما برای کاربردهای حساس‌تر مناسب نیست.
+Generated files
+7
+
+    HTML
+    widget
+    · html
+    HTML
+    details
+    · html
+    HTML
+    index
+    · html
+    File
+    .gitignore
+    · gitignore
+    File
+    LICENSE
+    · license
+    File
+    schema
+    · sql
+    File
+    config
+    · js
+
+Connect IM
+GLM-5.2Max
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کنتور وبلاگ</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33/Vazirmatn-font-face.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:160px;overflow:hidden}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  background:linear-gradient(160deg,#0b1020,#161f3d);
+  color:#e8ecf5;font-size:11px;line-height:1.5;
+}
+.box{width:160px;padding:9px 9px 9px}
+.head{
+  text-align:center;font-weight:800;font-size:12px;
+  padding:7px 4px;margin:-9px -9px 9px;
+  background:linear-gradient(135deg,#6c8cff,#22d3ee);color:#081022;
+}
+.row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:5px 0;border-bottom:1px solid #243056;
+}
+.row:last-of-type{border-bottom:none}
+.label{color:#9aa3bd;font-size:10.5px}
+.value{font-weight:800;font-size:13px;color:#fff}
+.loading{text-align:center;padding:24px 4px;color:#9aa3bd;font-size:11px}
+.foot{margin-top:9px}
+.foot a{
+  display:block;text-decoration:none;text-align:center;font-size:10.5px;font-weight:700;
+  background:#243056;color:#cdd5ec;padding:6px 4px;border-radius:6px;
+}
+.foot a:hover{background:linear-gradient(135deg,#6c8cff,#22d3ee);color:#081022}
+.error{color:#fca5a5;text-align:center;padding:16px 4px;font-size:11px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="head">📊 آمار بازدید</div>
+  <div class="loading" id="loading">در حال بارگذاری…</div>
+  <div id="stats" style="display:none">
+    <div class="row"><span class="label">بازدید امروز</span><span class="value" id="today-views">۰</span></div>
+    <div class="row"><span class="label">بازدید‌کننده امروز</span><span class="value" id="today-visitors">۰</span></div>
+    <div class="row"><span class="label">بازدید‌کننده دیروز</span><span class="value" id="yesterday-visitors">۰</span></div>
+    <div class="row"><span class="label">کل بازدید‌کنندگان</span><span class="value" id="total-visitors">۰</span></div>
+    <div class="foot"><a id="details-link" href="#" target="_blank" rel="noopener">مشاهده جزئیات ←</a></div>
+  </div>
+  <div class="error" id="error" style="display:none"></div>
+</div>
+<script src="config.js"></script>
+<script>
+function toFa(n){ try{ return Number(n||0).toLocaleString('fa-IR'); }catch(e){ return String(n||0); } }
+function showErr(msg){
+  const e=document.getElementById('error');
+  e.textContent=msg; e.style.display='block';
+  document.getElementById('loading').style.display='none';
+}
+
+async function run(){
+  const params = new URLSearchParams(location.search);
+  const bid = params.get('bid');
+  if(!bid){ showErr('شناسه وبلاگ نامعتبر است'); return; }
+  if(!window.SUPABASE_URL || String(window.SUPABASE_URL).includes('YOUR-PROJECT')){
+    showErr('تنظیمات Supabase کامل نیست'); return;
+  }
+  const sb = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+
+  // محدوده «امروز» و «دیروز» بر اساس ساعت محلی بازدیدکننده (و تبدیل به UTC)
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const todayEnd = new Date(todayStart.getTime() + 86400000);
+  const yesterdayStart = new Date(todayStart.getTime() - 86400000);
+
+  // گرفتن آی‌پی و کشور (از سرویس رایگان ipapi.co با fallback)
+  let ip = null, country = null, countryCode = null;
+  try{
+    const r = await fetch('https://ipapi.co/json/');
+    if(r.ok){
+      const j = await r.json();
+      ip = j.ip; country = j.country_name || j.country; countryCode = j.country_code || j.country;
+    }
+  }catch(e){}
+  if(!ip){
+    try{ const r = await fetch('https://api.ipify.org?format=json'); if(r.ok){ ip = (await r.json()).ip; } }catch(e){}
+  }
+
+  // ثبت این بازدید
+  try{
+    await sb.from('visits').insert({
+      blog_id: bid, ip_address: ip, country: country, country_code: countryCode,
+      user_agent: navigator.userAgent
+    });
+  }catch(e){}
+
+  // گرفتن آمار
+  let stats = { today_views:0, today_visitors:0, yesterday_visitors:0, total_visitors:0 };
+  try{
+    const { data, error } = await sb.rpc('get_blog_stats', {
+      p_blog_id: bid,
+      p_today_start: todayStart.toISOString(),
+      p_today_end: todayEnd.toISOString(),
+      p_yesterday_start: yesterdayStart.toISOString(),
+      p_yesterday_end: todayStart.toISOString()
+    });
+    if(!error && data){ stats = data; }
+  }catch(e){}
+
+  document.getElementById('today-views').textContent = toFa(stats.today_views);
+  document.getElementById('today-visitors').textContent = toFa(stats.today_visitors);
+  document.getElementById('yesterday-visitors').textContent = toFa(stats.yesterday_visitors);
+  document.getElementById('total-visitors').textContent = toFa(stats.total_visitors);
+  document.getElementById('details-link').href = 'details.html?bid=' + encodeURIComponent(bid);
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('stats').style.display = 'block';
+}
+run();
+</script>
+</body>
+</html>
+
+AI Detection
+0%
+0% Human Score
+— Readability
+
+AI Prediction Map
+
+Sign up to access our complete features:
+
+    Access to our Advanced Scan (99.98% accuracy rate).
+    Sentence level precision.
+    Shareable reports.
+    Plagiarism Checker.
+    Writing Feedback, and much more.
+
+Upgrade Now
+Free Plan —
+Upgrade
+AI Detection
+0%
+0% Human Score
+— Readability
+
+AI Prediction Map
+
+Sign up to access our complete features:
+
+    Access to our Advanced Scan (99.98% accuracy rate).
+    Sentence level precision.
+    Shareable reports.
+    Plagiarism Checker.
+    Writing Feedback, and much more.
+
+Upgrade Now
+Free Plan —
+Upgrade
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کنتور وبلاگ</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33/Vazirmatn-font-face.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:160px;overflow:hidden}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  background:linear-gradient(160deg,#0b1020,#161f3d);
+  color:#e8ecf5;font-size:11px;line-height:1.5;
+}
+.box{width:160px;padding:9px 9px 9px}
+.head{
+  text-align:center;font-weight:800;font-size:12px;
+  padding:7px 4px;margin:-9px -9px 9px;
+  background:linear-gradient(135deg,#6c8cff,#22d3ee);color:#081022;
+}
+.row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:5px 0;border-bottom:1px solid #243056;
+}
+.row:last-of-type{border-bottom:none}
+.label{color:#9aa3bd;font-size:10.5px}
+.value{font-weight:800;font-size:13px;color:#fff}
+.loading{text-align:center;padding:24px 4px;color:#9aa3bd;font-size:11px}
+.foot{margin-top:9px}
+.foot a{
+  display:block;text-decoration:none;text-align:center;font-size:10.5px;font-weight:700;
+  background:#243056;color:#cdd5ec;padding:6px 4px;border-radius:6px;
+}
+.foot a:hover{background:linear-gradient(135deg,#6c8cff,#22d3ee);color:#081022}
+.error{color:#fca5a5;text-align:center;padding:16px 4px;font-size:11px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="head">📊 آمار بازدید</div>
+  <div class="loading" id="loading">در حال بارگذاری…</div>
+  <div id="stats" style="display:none">
+    <div class="row"><span class="label">بازدید امروز</span><span class="value" id="today-views">۰</span></div>
+    <div class="row"><span class="label">بازدید‌کننده امروز</span><span class="value" id="today-visitors">۰</span></div>
+    <div class="row"><span class="label">بازدید‌کننده دیروز</span><span class="value" id="yesterday-visitors">۰</span></div>
+    <div class="row"><span class="label">کل بازدید‌کنندگان</span><span class="value" id="total-visitors">۰</span></div>
+    <div class="foot"><a id="details-link" href="#" target="_blank" rel="noopener">مشاهده جزئیات ←</a></div>
+  </div>
+  <div class="error" id="error" style="display:none"></div>
+</div>
+<script src="config.js"></script>
+<script>
+function toFa(n){ try{ return Number(n||0).toLocaleString('fa-IR'); }catch(e){ return String(n||0); } }
+function showErr(msg){
+  const e=document.getElementById('error');
+  e.textContent=msg; e.style.display='block';
+  document.getElementById('loading').style.display='none';
+}
+
+async function run(){
+  const params = new URLSearchParams(location.search);
+  const bid = params.get('bid');
+  if(!bid){ showErr('شناسه وبلاگ نامعتبر است'); return; }
+  if(!window.SUPABASE_URL || String(window.SUPABASE_URL).includes('YOUR-PROJECT')){
+    showErr('تنظیمات Supabase کامل نیست'); return;
+  }
+  const sb = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+
+  // محدوده «امروز» و «دیروز» بر اساس ساعت محلی بازدیدکننده (و تبدیل به UTC)
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const todayEnd = new Date(todayStart.getTime() + 86400000);
+  const yesterdayStart = new Date(todayStart.getTime() - 86400000);
+
+  // گرفتن آی‌پی و کشور (از سرویس رایگان ipapi.co با fallback)
+  let ip = null, country = null, countryCode = null;
+  try{
+    const r = await fetch('https://ipapi.co/json/');
+    if(r.ok){
+      const j = await r.json();
+      ip = j.ip; country = j.country_name || j.country; countryCode = j.country_code || j.country;
+    }
+  }catch(e){}
+  if(!ip){
+    try{ const r = await fetch('https://api.ipify.org?format=json'); if(r.ok){ ip = (await r.json()).ip; } }catch(e){}
+  }
+
+  // ثبت این بازدید
+  try{
+    await sb.from('visits').insert({
+      blog_id: bid, ip_address: ip, country: country, country_code: countryCode,
+      user_agent: navigator.userAgent
+    });
+  }catch(e){}
+
+  // گرفتن آمار
+  let stats = { today_views:0, today_visitors:0, yesterday_visitors:0, total_visitors:0 };
+  try{
+    const { data, error } = await sb.rpc('get_blog_stats', {
+      p_blog_id: bid,
+      p_today_start: todayStart.toISOString(),
+      p_today_end: todayEnd.toISOString(),
+      p_yesterday_start: yesterdayStart.toISOString(),
+      p_yesterday_end: todayStart.toISOString()
+    });
+    if(!error && data){ stats = data; }
+  }catch(e){}
+
+  document.getElementById('today-views').textContent = toFa(stats.today_views);
+  document.getElementById('today-visitors').textContent = toFa(stats.today_visitors);
+  document.getElementById('yesterday-visitors').textContent = toFa(stats.yesterday_visitors);
+  document.getElementById('total-visitors').textContent = toFa(stats.total_visitors);
+  document.getElementById('details-link').href = 'details.html?bid=' + encodeURIComponent(bid);
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('stats').style.display = 'block';
+}
+run();
+</script>
+</body>
+</html>
